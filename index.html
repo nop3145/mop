@@ -6,7 +6,7 @@
 <title>ສວນກາເຟພູດອຍ · Highland Coffee Estate</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1a12;--card:#15251a;--gold:#e0ae4a;--gold2:#f6dc9a;--text:#f4efe4;--muted:#b7c4b3;--line:#2c4333;--red:#c9382f;--red2:#ff8577;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0e1a12;--card:#15251a;--gold:#e0ae4a;--gold2:#f6dc9a;--text:#f4efe4;--muted:#b7c4b3;--line:#2c4333;--red:#c9382f;--red2:#ff8577;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Lao",system-ui,sans-serif;line-height:1.7}
@@ -23,11 +23,12 @@ nav a:hover{color:var(--gold)}
 .btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .bw{display:flex;flex-direction:column;align-items:center;gap:6px}
 .bw span{font-size:.75rem;color:var(--muted)}
-.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;display:inline-block}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;display:inline-block;text-align:center}
 .gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1a0c}
 .ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
 .btn:hover{filter:brightness(1.12)}
 section{padding:70px 5vw;max-width:1100px;margin:auto}
+#types{max-width:1250px}
 .title{text-align:center;margin-bottom:36px}
 .title h2{font-size:2rem;color:var(--gold2)}
 .title p{color:var(--muted);margin:6px 0 0}
@@ -35,27 +36,39 @@ section{padding:70px 5vw;max-width:1100px;margin:auto}
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .guide div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
 .guide b{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .pic{padding:20px 0 6px;background:radial-gradient(circle,#24432f,var(--card))}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .pic{padding:20px 0 6px;background:radial-gradient(circle,#24432f,var(--card));text-align:center}
 .card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:1.3rem;color:var(--gold2)}
 .tag{font-size:.75rem;color:var(--red2)}
-.more{display:none;font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-.card.open .more{display:block}
-.card .btn{margin-top:auto;width:100%;text-align:center;padding:10px}
-.row{display:flex;gap:8px}
-.row .btn{flex:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.row .btn{flex:1 1 120px;padding:10px 8px;font-size:.88rem}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;text-align:center}
 .stats b{display:block;font-size:2rem;color:var(--gold);font-family:"Playfair Display",serif}
 .stats span{color:var(--muted);font-size:.9rem}
 .contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px;max-width:520px;margin:auto}
 .contact label{display:grid;gap:4px;color:var(--muted);font-size:.85rem}
 .contact input,.contact select{background:#0b140e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+.contact select option{background:#0b140e;color:var(--text)}
 #msg{text-align:center;color:var(--gold2);min-height:1.5em}
 footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
-.dt{max-width:860px;margin:auto;padding:40px 5vw 70px}.dt h2{color:var(--gold2);font-size:1.5rem;margin:40px 0 12px}.dt p{color:var(--text);font-size:1.02rem}.dh{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.dh h1{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold2)}.lead{color:var(--muted)!important}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.facts span{display:block;font-size:.8rem;color:var(--muted)}.facts b{color:var(--gold2)}.pn{display:flex;justify-content:center;margin:44px 0 20px}.pn2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ph{width:100%;height:220px;object-fit:cover;display:block}.pic:has(.ph){padding:0!important}.dh .ph{width:min(100%,320px);height:240px;border-radius:14px}
+.dt{max-width:860px;margin:auto;padding:40px 5vw 70px}.dt h2{color:var(--gold2);font-size:1.5rem;margin:40px 0 12px}.dt p{color:var(--text);font-size:1.02rem}
+.dh{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.dh h1{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold2)}
+.lead{color:var(--muted)!important}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts span{display:block;font-size:.8rem;color:var(--muted)}
+.facts b{color:var(--gold2)}
+.pn{display:flex;justify-content:center;margin:44px 0 20px}
+.pn2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ph{width:100%;height:220px;object-fit:cover;display:block}
+.pic:has(.ph){padding:0!important}
+.dh .ph{width:min(100%,320px);height:240px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -76,7 +89,7 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 <div class="guide">
 <div><b>🔎 ລາຍລະອຽດ</b><br>ກົດເພື່ອໄປອ່ານເລື່ອງລາວ ແລະ ຂໍ້ມູນຂອງກາເຟນັ້ນ</div>
 <div><b>🛒 ເລືອກຊື້</b><br>ກົດເພື່ອເລືອກກາເຟນີ້ ແລ້ວໄປຫາແບບຟອມສັ່ງຊື້ອັດຕະໂນມັດ</div>
-<div><b>📨 ສົ່ງຄຳສັ່ງ</b><br>ກົດທ້າຍແບບຟອມ ເພື່ອຢືນຢັນການສັ່ງຊື້ຂອງທ່ານ</div>
+<div><b>📨 ສົ່ງຄຳສັ່ງ</b><br>ກົດທ້າຍແບບຟອມ ເພື່ອສົ່ງຄຳສັ່ງຊື້ໄປຫາຮ້ານທາງ WhatsApp</div>
 </div>
 </section>
 
@@ -102,7 +115,7 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 <label>ເບີໂທ<input id="tel" placeholder="020 xxxx xxxx"></label>
 <label>ເລືອກກາເຟ<select id="pick"></select></label>
 <label>ຈຳນວນ (ກິໂລ)<input id="qty" type="number" min="1" value="1"></label>
-<button class="btn gold" id="send">📨 ສົ່ງຄຳສັ່ງ</button>
+<button class="btn gold" id="send">📨 ສົ່ງຄຳສັ່ງຜ່ານ WhatsApp</button>
 <div id="msg"></div>
 </div>
 </section>
@@ -110,11 +123,13 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 </div><div id="detail" hidden></div><footer>© 2026 Highland Coffee Estate · ແຂວງຫຼວງນ້ຳທາ, ລາວ</footer>
 
 <script>
+const PHONE=""; // ໃສ່ເບີ WhatsApp ຂອງຮ້ານ ເຊັ່ນ "8562099999999" (856 = ລາວ, ບໍ່ໃສ່ + ແລະ ບໍ່ໃສ່ 0 ໜ້າ)
+const IMG=["1.jpg","2.webp","3.jpeg","4.jpg"]; // ຮູບ: Arabica, Robusta, Liberica, Excelsa (ຖ້າຫວ່າງ ຫຼື ຫາບໍ່ເຫັນ ຈະໃຊ້ຮູບແຕ້ມແທນ)
 const coffees=[
-{n:"Arabica",lo:"ອາຣາບິກ້າ",c:"#6b3a1e",tag:"ລະດັບພຣີມຽມ",s:"ຫອມຫວານມີລະດັບ ມີກິ່ນດອກໄມ້ອ່ອນໆ",d:"ປູກທີ່ຄວາມສູງ 1,000–1,400 ມ. ກາເຟຊະນິດນິຍົມທີ່ສຸດ ເປັນກົດອ່ອນໆ ເຫມາະກັບການດື່ມແບບດຳ ຫຼື ກາເຟດຣິບ."},
-{n:"Robusta",lo:"ໂຣບັສຕ້າ",c:"#3b1f10",tag:"ເຂັ້ມຂຸ້ນ",s:"ເຂັ້ມຂົ້ນເຖິງໃຈ ມີຄາເຟອີນສູງ",d:"ປູກທີ່ພູທົ່ງຕ່ຳກວ່າ ເມັດກົມ ລົດເຂັ້ມ ເຫມາະກັບກາເຟເຢັນ ກາເຟນົມ ແລະ ເອສເປຣັສໂຊ."},
-{n:"Liberica",lo:"ລີເບີຣິກ້າ",c:"#8a5a2b",tag:"ຫາຍາກ",s:"ມີກິ່ນໝາກໄມ້ ແລະ ຫອມເປັນເອກະລັກ",d:"ເມັດໃຫຍ່ ຮູບຮ່າງພິເສດ ມີກິ່ນຄ້າຍໝາກຂະໜຸນ ປະລິມານການຜະລິດໜ້ອຍ ເຫມາະສຳລັບຜູ້ຮັກການລອງລົດໃໝ່."},
-{n:"Excelsa",lo:"ເອັກເຊວຊາ",c:"#a0522d",tag:"ເອກະລັກ",s:"ຫອມໝາກໄມ້ແດງ ແຕກຕ່າງເປັນເອກະລັກ",d:"ໃຫ້ລົດຊາດຊັບຊ້ອນ ທັງເປັນກົດ ແລະ ຄວາມຫວານ ມັກນຳໄປປະສົມເພື່ອເພີ່ມມິຕິຂອງລົດຊາດ."}
+{n:"Arabica",lo:"ອາຣາບິກ້າ",c:"#6b3a1e",tag:"ລະດັບພຣີມຽມ",s:"ຫອມຫວານມີລະດັບ ມີກິ່ນດອກໄມ້ອ່ອນໆ"},
+{n:"Robusta",lo:"ໂຣບັສຕ້າ",c:"#3b1f10",tag:"ເຂັ້ມຂຸ້ນ",s:"ເຂັ້ມຂົ້ນເຖິງໃຈ ມີຄາເຟອີນສູງ"},
+{n:"Liberica",lo:"ລີເບີຣິກ້າ",c:"#8a5a2b",tag:"ຫາຍາກ",s:"ມີກິ່ນໝາກໄມ້ ແລະ ຫອມເປັນເອກະລັກ"},
+{n:"Excelsa",lo:"ເອັກເຊວຊາ",c:"#a0522d",tag:"ເອກະລັກ",s:"ຫອມໝາກໄມ້ແດງ ແຕກຕ່າງເປັນເອກະລັກ"}
 ];
 function bean(c,i){return `<svg viewBox="0 0 200 150" width="170" role="img" aria-label="ເມັດກາເຟ">
 <defs><radialGradient id="g${i}" cx="35%" cy="30%"><stop offset="0" stop-color="#e0b27a"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>
@@ -122,27 +137,28 @@ function bean(c,i){return `<svg viewBox="0 0 200 150" width="170" role="img" ari
 <g transform="rotate(-25 100 70)"><ellipse cx="100" cy="70" rx="42" ry="58" fill="url(#g${i})"/>
 <path d="M100 14C80 40 120 60 100 84S84 110 100 126" fill="none" stroke="#1a0d05" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(135 85) rotate(30) scale(.55)"><ellipse cx="0" cy="0" rx="42" ry="58" fill="url(#g${i})"/><path d="M0-56C-20-30 20-10 0 14S-16 40 0 56" fill="none" stroke="#1a0d05" stroke-width="6" stroke-linecap="round"/></g></svg>`}
-const IMG=["1.jpg","2.webp","3.webp","4.jpg"]; // ໃສ່ຮູບ: Arabica, Robusta, Liberica, Excelsa (ຖ້າຫວ່າງ ຈະໃຊ້ຮູບແຕ້ມແທນ)
-function pic(c,g,i){return IMG[i]?`<img class="ph" src="${IMG[i]}" alt="${coffees[i].n}">`:bean(c,g)}
+function noimg(el){const d=document.createElement("div");d.innerHTML=bean(el.dataset.c,el.dataset.g);el.replaceWith(d.firstElementChild)}
+function pic(c,g,i){return IMG[i]?`<img class="ph" loading="lazy" src="${IMG[i]}" alt="${coffees[i].n}" data-c="${c}" data-g="${g}" onerror="noimg(this)">`:bean(c,g)}
+const ids=["arabica","robusta","liberica","excelsa"];
 const grid=document.getElementById("grid"),pick=document.getElementById("pick");
 coffees.forEach((k,i)=>{
-grid.insertAdjacentHTML("beforeend",`<div class="card" id="c${i}"><div class="pic" style="text-align:center">${pic(k.c,i,i)}</div>
+grid.insertAdjacentHTML("beforeend",`<div class="card"><div class="pic">${pic(k.c,i,i)}</div>
 <div class="body"><span class="tag">${k.tag}</span><h3>${k.n} · ${k.lo}</h3><div>${k.s}</div>
-<div class="more">${k.d}</div>
-<div class="row"><a class="btn ghost" href="#${['arabica','robusta','liberica','excelsa'][i]}">🔎 ລາຍລະອຽດ</a><button class="btn gold" data-b="${i}">🛒 ເລືອກຊື້</button></div></div></div>`);
+<div class="row"><a class="btn ghost" href="#${ids[i]}">🔎 ລາຍລະອຽດ</a><button class="btn gold" data-b="${i}">🛒 ເລືອກຊື້</button></div></div></div>`);
 pick.insertAdjacentHTML("beforeend",`<option value="${i}">${k.n} · ${k.lo}</option>`);
 });
 grid.addEventListener("click",e=>{
-const t=e.target.closest("[data-t]"),b=e.target.closest("[data-b]");
-if(t){const c=document.getElementById("c"+t.dataset.t);c.classList.toggle("open");t.textContent=c.classList.contains("open")?"✖ ປິດ":"🔎 ລາຍລະອຽດ";}
+const b=e.target.closest("[data-b]");
 if(b){pick.value=b.dataset.b;document.getElementById("order").scrollIntoView({behavior:"smooth"});}
 });
 document.getElementById("send").addEventListener("click",()=>{
-const n=document.getElementById("name").value.trim(),t=document.getElementById("tel").value.trim(),m=document.getElementById("msg");
+const n=document.getElementById("name").value.trim(),t=document.getElementById("tel").value.trim(),q=document.getElementById("qty").value||1,k=coffees[pick.value],m=document.getElementById("msg");
 if(!n||!t){m.style.color="#ff9b8a";m.textContent="ກະລຸນາຕື່ມຊື່ ແລະ ເບີໂທກ່ອນ";return}
-m.style.color="";m.textContent="✅ ຂອບໃຈ "+n+"! ພວກເຮົາຈະຕິດຕໍ່ກັບຫາທ່ານໃນໄວໆນີ້";
+if(!PHONE){m.style.color="#ff9b8a";m.textContent="⚠️ ຍັງບໍ່ໄດ້ຕັ້ງເບີ WhatsApp ຂອງຮ້ານ (ແກ້ທີ່ const PHONE ໃນໂຄ້ດ)";return}
+const text=`ສະບາຍດີ ຂ້ອຍຢາກສັ່ງກາເຟ\nຊະນິດ: ${k.n} (${k.lo})\nຈຳນວນ: ${q} ກິໂລ\nຊື່: ${n}\nເບີໂທ: ${t}`;
+m.style.color="";m.textContent="✅ ກຳລັງເປີດ WhatsApp ເພື່ອສົ່ງຄຳສັ່ງ...";
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(text),"_blank");
 });
-const ids=["arabica","robusta","liberica","excelsa"];
 const S=[
 {story:["ຕາມຕຳນານເລົ່າວ່າ ຄົນລ້ຽງແບ້ຊາວເອທິໂອເປຍຊື່ຄາລດີ ສັງເກດເຫັນແບ້ຂອງລາວຕື່ນຕົວຜິດປົກກະຕິຫຼັງກິນໝາກສີແດງຈາກຕົ້ນໄມ້ປ່າ ນັ້ນຄືຈຸດເລີ່ມຕົ້ນຂອງກາເຟອາຣາບິກ້າ. ຕໍ່ມາກາເຟໄດ້ເດີນທາງຂ້າມທະເລແດງ ແລະ ແຜ່ໄປທົ່ວໂລກ.","ໃນສວນຂອງເຮົາ ຕົ້ນອາຣາບິກ້າຢູ່ເທິງເນີນພູສູງທີ່ມີໝອກບາງໆຕອນເຊົ້າ ອາກາດເຢັນເຮັດໃຫ້ໝາກສຸກຊ້າ ແລະ ສະສົມນ້ຳຕານໄດ້ຫຼາຍ ຈຶ່ງໄດ້ລົດຊາດຫວານນວນ ມີກິ່ນດອກໄມ້ອ່ອນໆ.","ທຸກໝາກຖືກເກັບດ້ວຍມືສະເພາະໝາກທີ່ສຸກແດງເຕັມທີ່ ແລ້ວນຳມາແປຮູບຢ່າງລະມັດລະວັງ ເພື່ອຮັກສາລົດຊາດທີ່ລະອຽດອ່ອນນີ້ໄວ້."],facts:[["ຄວາມສູງທີ່ປູກ","1,000–1,400 ມ."],["ລະດູເກັບກ່ຽວ","ພະຈິກ – ມີນາ"],["ກິ່ນ ແລະ ລົດຊາດ","ດອກໄມ້ ຫວານນວນ"],["ຄາເຟອີນ","ປານກາງ"]],brew:"ແນະນຳກາເຟດຣິບ (V60) ນ້ຳອຸນຫະພູມ 92–94°C ທ່ານຈະໄດ້ກິ່ນດອກໄມ້ ແລະ ຄວາມຫວານຊັດເຈນ. ດື່ມແບບດຳ ບໍ່ໃສ່ນ້ຳຕານ ຈະເຫັນເອກະລັກຂອງມັນທີ່ສຸດ."},
 {story:["ໂຣບັສຕ້າເປັນກາເຟທີ່ເກີດຂຶ້ນເອງໃນປ່າເຂດອາຟຣິກາກາງ ຕົ້ນແຂງແຮງ ທົນຕໍ່ໂລກພືດ ແລະ ແມງໄມ້ໄດ້ດີ ຈຶ່ງກາຍເປັນກາເຟຂອງຄົນທີ່ຕ້ອງການພະລັງ.","ທີ່ພູພຽງພາກໃຕ້ຂອງລາວ ກາເຟໂຣບັສຕ້າຖືກປູກມາຫຼາຍທົດສະວັດ ຈົນກາຍເປັນສ່ວນໜຶ່ງຂອງວິຖີຊີວິດຊາວສວນ. ໃນສວນຂອງເຮົາ ໂຣບັສຕ້າໃຫ້ຜົນຜະລິດສະໝ່ຳສະເໝີ ເປັນກຳລັງຫຼັກຂອງສວນ.","ເມື່ອຄົ່ວແລ້ວ ໄດ້ລົດຊາດເຂັ້ມຂົ້ນເຖິງໃຈ ມີໂນດຂົມຄ້າຍໂກໂກ້ ແລະ ເຂົ້າຈີ່ ມີຄາເຟອີນສູງກວ່າອາຣາບິກ້າປະມານສອງເທົ່າ."],facts:[["ຄວາມສູງທີ່ປູກ","500–1,000 ມ."],["ລະດູເກັບກ່ຽວ","ທັນວາ – ກຸມພາ"],["ກິ່ນ ແລະ ລົດຊາດ","ຂົມເຂັ້ມ ໂກໂກ້"],["ຄາເຟອີນ","ສູງຫຼາຍ"]],brew:"ເໝາະກັບເອສເປຣັສໂຊ ແລະ ກາເຟໂບຣານແບບລາວ (ກາເຟຖົງ) ໃສ່ນົມຂຸ້ນ ແລະ ນ້ຳກ້ອນ ຈະໄດ້ລົດເຂັ້ມຂຸ້ນເຕັມປາກ."},
