@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ສວນກາເຟພູດອຍ · Highland Coffee Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1a12;--card:#15251a;--gold:#e0ae4a;--gold2:#f6dc9a;--text:#f4efe4;--muted:#b7c4b3;--line:#2c4333;--red:#c9382f;--red2:#ff8577;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Lao",system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:"Playfair Display","Noto Sans Lao",serif;margin:0}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5vw;background:rgba(14,26,18,.92);border-bottom:1px solid var(--line)}
+nav b{color:var(--gold);font-family:"Playfair Display",serif;font-size:1.1rem}
+nav div{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-size:.9rem}
+nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:110px 5vw 90px;background:linear-gradient(rgba(10,20,13,.6),rgba(10,20,13,.88)),url("bg.jpg") right center/cover no-repeat}
+.hero small{color:var(--red2);letter-spacing:.3em;font-size:.8rem}
+.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:14px 0;color:var(--gold2);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero p{max-width:560px;margin:0 auto 30px;color:var(--text)}
+.btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.bw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bw span{font-size:.75rem;color:var(--muted)}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;display:inline-block}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1a0c}
+.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.btn:hover{filter:brightness(1.12)}
+section{padding:70px 5vw;max-width:1100px;margin:auto}
+.title{text-align:center;margin-bottom:36px}
+.title h2{font-size:2rem;color:var(--gold2)}
+.title p{color:var(--muted);margin:6px 0 0}
+.title:after{content:"";display:block;width:60px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold));margin:14px auto 0}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.guide div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.guide b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{padding:20px 0 6px;background:radial-gradient(circle,#24432f,var(--card))}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.3rem;color:var(--gold2)}
+.tag{font-size:.75rem;color:var(--red2)}
+.more{display:none;font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.card.open .more{display:block}
+.card .btn{margin-top:auto;width:100%;text-align:center;padding:10px}
+.row{display:flex;gap:8px}
+.row .btn{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;text-align:center}
+.stats b{display:block;font-size:2rem;color:var(--gold);font-family:"Playfair Display",serif}
+.stats span{color:var(--muted);font-size:.9rem}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px;max-width:520px;margin:auto}
+.contact label{display:grid;gap:4px;color:var(--muted);font-size:.85rem}
+.contact input,.contact select{background:#0b140e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+#msg{text-align:center;color:var(--gold2);min-height:1.5em}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+.dt{max-width:860px;margin:auto;padding:40px 5vw 70px}.dt h2{color:var(--gold2);font-size:1.5rem;margin:40px 0 12px}.dt p{color:var(--text);font-size:1.02rem}.dh{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.dh h1{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold2)}.lead{color:var(--muted)!important}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.facts span{display:block;font-size:.8rem;color:var(--muted)}.facts b{color:var(--gold2)}.pn{display:flex;justify-content:center;margin:44px 0 20px}.pn2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ph{width:100%;height:220px;object-fit:cover;display:block}.pic:has(.ph){padding:0!important}.dh .ph{width:min(100%,320px);height:240px;border-radius:14px}
+</style>
+</head>
+<body>
+<nav><b>☕ Highland Coffee</b><div><a href="#guide">ວິທີໃຊ້</a><a href="#types">ຊະນິດກາເຟ</a><a href="#about">ກ່ຽວກັບສວນ</a><a href="#order">ສັ່ງຊື້</a></div></nav><div id="home">
+
+<header class="hero">
+<small>ສວນກາເຟພູດອຍ</small>
+<h1>ກາເຟພູດອຍ ກາເຟລາວ<br>ກາເຟຄຸນນະພາບສູງ</h1>
+<p>ປູກດ້ວຍມືເທິງພູສູງ ຄົ່ວສົດໆ ທຸກເມັດຖືກຄັດເລືອກຢ່າງພິຖີພິຖັນ</p>
+<div class="btns">
+<div class="bw"><a class="btn gold" href="#types">ເບິ່ງຊະນິດກາເຟ</a><span>ເລື່ອນລົງໄປເບິ່ງກາເຟທັງໝົດ</span></div>
+<div class="bw"><a class="btn ghost" href="#order">ສັ່ງຊື້ / ຕິດຕໍ່</a><span>ໄປຫາແບບຟອມສັ່ງຊື້</span></div>
+</div>
+</header>
+
+<section id="guide">
+<div class="title"><h2>ປຸ່ມຕ່າງໆເຮັດຫຍັງໄດ້?</h2><p>ຄູ່ມືສັ້ນໆ ກ່ອນເລີ່ມຊົມເວັບໄຊ້</p></div>
+<div class="guide">
+<div><b>🔎 ລາຍລະອຽດ</b><br>ກົດເພື່ອໄປອ່ານເລື່ອງລາວ ແລະ ຂໍ້ມູນຂອງກາເຟນັ້ນ</div>
+<div><b>🛒 ເລືອກຊື້</b><br>ກົດເພື່ອເລືອກກາເຟນີ້ ແລ້ວໄປຫາແບບຟອມສັ່ງຊື້ອັດຕະໂນມັດ</div>
+<div><b>📨 ສົ່ງຄຳສັ່ງ</b><br>ກົດທ້າຍແບບຟອມ ເພື່ອຢືນຢັນການສັ່ງຊື້ຂອງທ່ານ</div>
+</div>
+</section>
+
+<section id="types">
+<div class="title"><h2>ຊະນິດກາເຟຂອງພວກເຮົາ</h2><p>ແຕ່ລະຊະນິດມີລົດຊາດ ແລະ ຄວາມພິເສດແຕກຕ່າງກັນ</p></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+<div class="title"><h2>ກ່ຽວກັບສວນຂອງພວກເຮົາ</h2><p>ຄວາມສູງ 1,200 ມ. ອາກາດເຢັນ ດິນພູເຂົາໄຟອຸດົມສົມບູນ</p></div>
+<div class="stats">
+<div><b>30+</b><span>ປີປະສົບການ</span></div>
+<div><b>120</b><span>ເຮັກຕາ</span></div>
+<div><b>4</b><span>ຊະນິດກາເຟ</span></div>
+<div><b>100%</b><span>ເກັບດ້ວຍມື</span></div>
+</div>
+</section>
+
+<section id="order">
+<div class="title"><h2>ສັ່ງຊື້ກາເຟ</h2><p>ຕື່ມຂໍ້ມູນ ແລ້ວກົດ “ສົ່ງຄຳສັ່ງ”</p></div>
+<div class="contact">
+<label>ຊື່ຂອງທ່ານ<input id="name" placeholder="ເຊັ່ນ: ສົມຊາຍ"></label>
+<label>ເບີໂທ<input id="tel" placeholder="020 xxxx xxxx"></label>
+<label>ເລືອກກາເຟ<select id="pick"></select></label>
+<label>ຈຳນວນ (ກິໂລ)<input id="qty" type="number" min="1" value="1"></label>
+<button class="btn gold" id="send">📨 ສົ່ງຄຳສັ່ງ</button>
+<div id="msg"></div>
+</div>
+</section>
+
+</div><div id="detail" hidden></div><footer>© 2026 Highland Coffee Estate · ແຂວງຫຼວງນ້ຳທາ, ລາວ</footer>
+
+<script>
+const coffees=[
+{n:"Arabica",lo:"ອາຣາບິກ້າ",c:"#6b3a1e",tag:"ລະດັບພຣີມຽມ",s:"ຫອມຫວານມີລະດັບ ມີກິ່ນດອກໄມ້ອ່ອນໆ",d:"ປູກທີ່ຄວາມສູງ 1,000–1,400 ມ. ກາເຟຊະນິດນິຍົມທີ່ສຸດ ເປັນກົດອ່ອນໆ ເຫມາະກັບການດື່ມແບບດຳ ຫຼື ກາເຟດຣິບ."},
+{n:"Robusta",lo:"ໂຣບັສຕ້າ",c:"#3b1f10",tag:"ເຂັ້ມຂຸ້ນ",s:"ເຂັ້ມຂົ້ນເຖິງໃຈ ມີຄາເຟອີນສູງ",d:"ປູກທີ່ພູທົ່ງຕ່ຳກວ່າ ເມັດກົມ ລົດເຂັ້ມ ເຫມາະກັບກາເຟເຢັນ ກາເຟນົມ ແລະ ເອສເປຣັສໂຊ."},
+{n:"Liberica",lo:"ລີເບີຣິກ້າ",c:"#8a5a2b",tag:"ຫາຍາກ",s:"ມີກິ່ນໝາກໄມ້ ແລະ ຫອມເປັນເອກະລັກ",d:"ເມັດໃຫຍ່ ຮູບຮ່າງພິເສດ ມີກິ່ນຄ້າຍໝາກຂະໜຸນ ປະລິມານການຜະລິດໜ້ອຍ ເຫມາະສຳລັບຜູ້ຮັກການລອງລົດໃໝ່."},
+{n:"Excelsa",lo:"ເອັກເຊວຊາ",c:"#a0522d",tag:"ເອກະລັກ",s:"ຫອມໝາກໄມ້ແດງ ແຕກຕ່າງເປັນເອກະລັກ",d:"ໃຫ້ລົດຊາດຊັບຊ້ອນ ທັງເປັນກົດ ແລະ ຄວາມຫວານ ມັກນຳໄປປະສົມເພື່ອເພີ່ມມິຕິຂອງລົດຊາດ."}
+];
+function bean(c,i){return `<svg viewBox="0 0 200 150" width="170" role="img" aria-label="ເມັດກາເຟ">
+<defs><radialGradient id="g${i}" cx="35%" cy="30%"><stop offset="0" stop-color="#e0b27a"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>
+<ellipse cx="100" cy="135" rx="60" ry="8" fill="#000" opacity=".35"/>
+<g transform="rotate(-25 100 70)"><ellipse cx="100" cy="70" rx="42" ry="58" fill="url(#g${i})"/>
+<path d="M100 14C80 40 120 60 100 84S84 110 100 126" fill="none" stroke="#1a0d05" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(135 85) rotate(30) scale(.55)"><ellipse cx="0" cy="0" rx="42" ry="58" fill="url(#g${i})"/><path d="M0-56C-20-30 20-10 0 14S-16 40 0 56" fill="none" stroke="#1a0d05" stroke-width="6" stroke-linecap="round"/></g></svg>`}
+const IMG=["1.jpg","2.webp","3.webp","4.jpg"]; // ໃສ່ຮູບ: Arabica, Robusta, Liberica, Excelsa (ຖ້າຫວ່າງ ຈະໃຊ້ຮູບແຕ້ມແທນ)
+function pic(c,g,i){return IMG[i]?`<img class="ph" src="${IMG[i]}" alt="${coffees[i].n}">`:bean(c,g)}
+const grid=document.getElementById("grid"),pick=document.getElementById("pick");
+coffees.forEach((k,i)=>{
+grid.insertAdjacentHTML("beforeend",`<div class="card" id="c${i}"><div class="pic" style="text-align:center">${pic(k.c,i,i)}</div>
+<div class="body"><span class="tag">${k.tag}</span><h3>${k.n} · ${k.lo}</h3><div>${k.s}</div>
+<div class="more">${k.d}</div>
+<div class="row"><a class="btn ghost" href="#${['arabica','robusta','liberica','excelsa'][i]}">🔎 ລາຍລະອຽດ</a><button class="btn gold" data-b="${i}">🛒 ເລືອກຊື້</button></div></div></div>`);
+pick.insertAdjacentHTML("beforeend",`<option value="${i}">${k.n} · ${k.lo}</option>`);
+});
+grid.addEventListener("click",e=>{
+const t=e.target.closest("[data-t]"),b=e.target.closest("[data-b]");
+if(t){const c=document.getElementById("c"+t.dataset.t);c.classList.toggle("open");t.textContent=c.classList.contains("open")?"✖ ປິດ":"🔎 ລາຍລະອຽດ";}
+if(b){pick.value=b.dataset.b;document.getElementById("order").scrollIntoView({behavior:"smooth"});}
+});
+document.getElementById("send").addEventListener("click",()=>{
+const n=document.getElementById("name").value.trim(),t=document.getElementById("tel").value.trim(),m=document.getElementById("msg");
+if(!n||!t){m.style.color="#ff9b8a";m.textContent="ກະລຸນາຕື່ມຊື່ ແລະ ເບີໂທກ່ອນ";return}
+m.style.color="";m.textContent="✅ ຂອບໃຈ "+n+"! ພວກເຮົາຈະຕິດຕໍ່ກັບຫາທ່ານໃນໄວໆນີ້";
+});
+const ids=["arabica","robusta","liberica","excelsa"];
+const S=[
+{story:["ຕາມຕຳນານເລົ່າວ່າ ຄົນລ້ຽງແບ້ຊາວເອທິໂອເປຍຊື່ຄາລດີ ສັງເກດເຫັນແບ້ຂອງລາວຕື່ນຕົວຜິດປົກກະຕິຫຼັງກິນໝາກສີແດງຈາກຕົ້ນໄມ້ປ່າ ນັ້ນຄືຈຸດເລີ່ມຕົ້ນຂອງກາເຟອາຣາບິກ້າ. ຕໍ່ມາກາເຟໄດ້ເດີນທາງຂ້າມທະເລແດງ ແລະ ແຜ່ໄປທົ່ວໂລກ.","ໃນສວນຂອງເຮົາ ຕົ້ນອາຣາບິກ້າຢູ່ເທິງເນີນພູສູງທີ່ມີໝອກບາງໆຕອນເຊົ້າ ອາກາດເຢັນເຮັດໃຫ້ໝາກສຸກຊ້າ ແລະ ສະສົມນ້ຳຕານໄດ້ຫຼາຍ ຈຶ່ງໄດ້ລົດຊາດຫວານນວນ ມີກິ່ນດອກໄມ້ອ່ອນໆ.","ທຸກໝາກຖືກເກັບດ້ວຍມືສະເພາະໝາກທີ່ສຸກແດງເຕັມທີ່ ແລ້ວນຳມາແປຮູບຢ່າງລະມັດລະວັງ ເພື່ອຮັກສາລົດຊາດທີ່ລະອຽດອ່ອນນີ້ໄວ້."],facts:[["ຄວາມສູງທີ່ປູກ","1,000–1,400 ມ."],["ລະດູເກັບກ່ຽວ","ພະຈິກ – ມີນາ"],["ກິ່ນ ແລະ ລົດຊາດ","ດອກໄມ້ ຫວານນວນ"],["ຄາເຟອີນ","ປານກາງ"]],brew:"ແນະນຳກາເຟດຣິບ (V60) ນ້ຳອຸນຫະພູມ 92–94°C ທ່ານຈະໄດ້ກິ່ນດອກໄມ້ ແລະ ຄວາມຫວານຊັດເຈນ. ດື່ມແບບດຳ ບໍ່ໃສ່ນ້ຳຕານ ຈະເຫັນເອກະລັກຂອງມັນທີ່ສຸດ."},
+{story:["ໂຣບັສຕ້າເປັນກາເຟທີ່ເກີດຂຶ້ນເອງໃນປ່າເຂດອາຟຣິກາກາງ ຕົ້ນແຂງແຮງ ທົນຕໍ່ໂລກພືດ ແລະ ແມງໄມ້ໄດ້ດີ ຈຶ່ງກາຍເປັນກາເຟຂອງຄົນທີ່ຕ້ອງການພະລັງ.","ທີ່ພູພຽງພາກໃຕ້ຂອງລາວ ກາເຟໂຣບັສຕ້າຖືກປູກມາຫຼາຍທົດສະວັດ ຈົນກາຍເປັນສ່ວນໜຶ່ງຂອງວິຖີຊີວິດຊາວສວນ. ໃນສວນຂອງເຮົາ ໂຣບັສຕ້າໃຫ້ຜົນຜະລິດສະໝ່ຳສະເໝີ ເປັນກຳລັງຫຼັກຂອງສວນ.","ເມື່ອຄົ່ວແລ້ວ ໄດ້ລົດຊາດເຂັ້ມຂົ້ນເຖິງໃຈ ມີໂນດຂົມຄ້າຍໂກໂກ້ ແລະ ເຂົ້າຈີ່ ມີຄາເຟອີນສູງກວ່າອາຣາບິກ້າປະມານສອງເທົ່າ."],facts:[["ຄວາມສູງທີ່ປູກ","500–1,000 ມ."],["ລະດູເກັບກ່ຽວ","ທັນວາ – ກຸມພາ"],["ກິ່ນ ແລະ ລົດຊາດ","ຂົມເຂັ້ມ ໂກໂກ້"],["ຄາເຟອີນ","ສູງຫຼາຍ"]],brew:"ເໝາະກັບເອສເປຣັສໂຊ ແລະ ກາເຟໂບຣານແບບລາວ (ກາເຟຖົງ) ໃສ່ນົມຂຸ້ນ ແລະ ນ້ຳກ້ອນ ຈະໄດ້ລົດເຂັ້ມຂຸ້ນເຕັມປາກ."},
+{story:["ລີເບີຣິກ້າມາຈາກອາຟຣິກາຕາເວັນຕົກ ເຊິ່ງຊື່ຂອງມັນມາຈາກປະເທດລາຍເບີເຣຍ. ໃນສະຕະວັດທີ 19 ເມື່ອໂລກຂີ້ໝາກສີເຫຼືອງທຳລາຍສວນອາຣາບິກ້າຫຼາຍແຫ່ງ ຊາວສວນຈຶ່ງຫັນມາປູກລີເບີຣິກ້າທີ່ແຂງແຮງກວ່າ.","ຕົ້ນສູງໃຫຍ່ ເມັດໃຫຍ່ ຮູບຮ່າງບິດໂຄ້ງເປັນເອກະລັກ ບໍ່ມີກາເຟຊະນິດໃດຄືມັນ. ໃນສວນຂອງເຮົາ ປູກໄວ້ໃນປະລິມານໜ້ອຍ ເພື່ອຜູ້ທີ່ຮັກການລອງຂອງໃໝ່.","ລົດຊາດມີກິ່ນໝາກໄມ້ ແລະ ຫອມຄ້າຍໝາກຂະໜຸນ ມີຄວາມຫຼົມຄົ້ນ ແລະ ຄວັນໄຟນ້ອຍໆ ເປັນລົດທີ່ຈື່ໄດ້ທັນທີ."],facts:[["ຄວາມສູງທີ່ປູກ","300–800 ມ."],["ລະດູເກັບກ່ຽວ","ມັງກອນ – ກຸມພາ"],["ກິ່ນ ແລະ ລົດຊາດ","ໝາກໄມ້ ໝາກຂະໜຸນ"],["ປະລິມານ","ຈຳກັດ ຫາຍາກ"]],brew:"ແນະນຳຊົງແບບເຟຣັນຊ໌ເພຣສ ແຊ່ 4 ນາທີ ເພື່ອໃຫ້ໄດ້ກິ່ນໝາກໄມ້ ແລະ ຄວາມຂຸ້ນເຕັມທີ່."},
+{story:["ເອັກເຊວຊາເຊື່ອກັນວ່າມີຕົ້ນກຳເນີດຢູ່ເຂດອາຟຣິກາກາງ ແລະ ມັກຖືກຈັດເປັນພັນໜຶ່ງຂອງລີເບີຣິກ້າ ຕົ້ນສູງໃຫຍ່ ທົນແລ້ງ ແລະ ໃຫ້ຜົນຜະລິດໄດ້ດີໃນສະພາບອາກາດທີ່ຍາກ.","ເມັດມີຮູບຮ່າງຄ້າຍໄຂ່ນ້ອຍ ເມື່ອຄົ່ວແລ້ວເປີດກິ່ນໝາກໄມ້ແດງຊັດເຈນ ແລະ ມີຄວາມເປັນກົດໃສໆ ຄ້າຍໝາກເບີຣີ ແຕກຕ່າງຈາກກາເຟຊະນິດອື່ນຢ່າງຊັດເຈນ.","ຊາວສວນມັກໃສ່ໃນເບລນເພື່ອເພີ່ມມິຕິຂອງລົດຊາດ ແຕ່ບາງຄົນກໍ່ດື່ມແບບດຽວເພື່ອຊົມເອກະລັກຂອງມັນ."],facts:[["ຄວາມສູງທີ່ປູກ","400–900 ມ."],["ລະດູເກັບກ່ຽວ","ມັງກອນ – ກຸມພາ"],["ກິ່ນ ແລະ ລົດຊາດ","ໝາກໄມ້ແດງ ເປັນກົດໃສໆ"],["ຄວາມພິເສດ","ເປັນເອກະລັກ"]],brew:"ແນະນຳກາເຟດຣິບ ຫຼື ເອໂຣເພຣສ ແລະ ລອງດື່ມແບບດຳກ່ອນ ເພື່ອສຳຜັດກິ່ນໝາກໄມ້ແດງທີ່ໂດດເດັ່ນ."}
+];
+const detail=document.getElementById("detail"),home=document.getElementById("home");
+function renderDetail(i){
+const k=coffees[i],s=S[i],p=(i+3)%4,n=(i+1)%4;
+detail.innerHTML=`<div class="dt">
+<div class="bw" style="align-items:flex-start"><a class="btn ghost" href="#types">← ກັບໄປເບິ່ງກາເຟທັງໝົດ</a><span>ກົດເພື່ອກັບໄປໜ້າລາຍການກາເຟ</span></div>
+<div class="dh"><div>${pic(k.c,"d"+i,i)}</div><div><span class="tag">${k.tag}</span><h1>${k.n} · ${k.lo}</h1><p class="lead">${k.s}</p></div></div>
+<h2>📖 ເລື່ອງລາວຂອງ ${k.lo}</h2>${s.story.map(t=>`<p>${t}</p>`).join("")}
+<h2>☕ ຂໍ້ມູນໂດຍຫຍໍ້</h2><div class="facts">${s.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div>
+<h2>🫖 ວິທີຊົງທີ່ແນະນຳ</h2><p>${s.brew}</p>
+<div class="pn"><div class="bw"><button class="btn gold" id="buyd">🛒 ເລືອກຊື້ ${k.n}</button><span>ໄປແບບຟອມສັ່ງຊື້ ແລະ ເລືອກກາເຟນີ້ໃຫ້ອັດຕະໂນມັດ</span></div></div>
+<div class="pn2"><a class="btn ghost" href="#${ids[p]}">← ${coffees[p].n}</a><a class="btn ghost" href="#${ids[n]}">${coffees[n].n} →</a></div></div>`;
+document.getElementById("buyd").addEventListener("click",()=>{pick.value=i;location.hash="order"});
+}
+function route(){
+const h=location.hash.slice(1),i=ids.indexOf(h);
+if(i>-1){home.hidden=true;detail.hidden=false;renderDetail(i);window.scrollTo(0,0)}
+else{detail.hidden=true;home.hidden=false;const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
